@@ -62,3 +62,6 @@ C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\obj\Debug\net8.0\refint\Exa
 C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\obj\Debug\net8.0\ExampleADO.pdb
 C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\obj\Debug\net8.0\ExampleADO.genruntimeconfig.cache
 C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\obj\Debug\net8.0\ref\ExampleADO.dll
+C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\obj\Debug\net8.0\ExampleADO.sourcelink.json
+C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\bin\Debug\net8.0\ExampleADO.Model.dll
+C:\Users\stgadmin\source\repos\ExampleADO\ExampleADO\bin\Debug\net8.0\ExampleADO.Model.pdb

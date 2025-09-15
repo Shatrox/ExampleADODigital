@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ExampleADO")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf09074898d300dd40dc8dfcf62640f06242974d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ExampleADO")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ExampleADO")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
