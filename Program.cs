@@ -1,4 +1,5 @@
 ﻿// See https://aka.ms/new-console-template for more information
+using ExampleADO.Model;
 using Microsoft.Data.SqlClient;
 using System.Data.Common;
 
@@ -45,10 +46,14 @@ if (connection.State == System.Data.ConnectionState.Open)
     { 
         int? id = reader ["Id"]==DBNull.Value? null:(int?)reader["Id"];
         string? titre = reader["Title"]==DBNull.Value?"":reader["Title"].ToString();
-        string? body = reader["Body"] == DBNull.Value ? "" : reader["Body"].ToString();
+ 
+        Jokes j = new Jokes();
+        j.id = id.Value;
+        j.Title = titre;
+        j.Body = reader["Body"] == DBNull.Value ? "" : reader["Body"].ToString();
         Console.WriteLine(titre);
         Console.WriteLine(id);
-        Console.WriteLine(body);
+        Console.WriteLine(j.Body);
     
     }
 }
@@ -64,4 +69,68 @@ try
 catch (Exception closeex)
 {
     Console.WriteLine("Erreur de desconnexion db");
+}
+
+// Insertion d'une joke
+
+// Connexion
+DbConnection oCon= new SqlConnection (connectionString);
+// Ouvrir
+try 
+{ 
+
+    oCon.Open ();
+
+}
+catch (SqlException sqlex)
+{
+
+    Console.WriteLine(sqlex.Message);
+
+
+}
+
+if (oCon.State == System.Data.ConnectionState.Open)
+{
+    
+    
+    string titre = "l'histoire du scout";
+    string body = "Censure";
+    Jokes nouvelle = new Jokes();
+    nouvelle.Title = titre; 
+    nouvelle.Body = body;
+    // Commande 
+    DbCommand InsertCommand = oCon.CreateCommand();
+    
+    // Requette
+    string maRequete = @"INSERT INTO JOKES (Title, Body) Values (@titre, @body)";
+
+    DbParameter param = new SqlParameter();
+    param.ParameterName = "titre";
+    param.Value = titre;
+    DbParameter param2 = new SqlParameter();
+    param2.ParameterName = "body";
+    param2.Value = body;
+    // Des INFOS a Inserer
+    InsertCommand.CommandText = maRequete;
+    InsertCommand.Parameters.Add(param);
+    InsertCommand.Parameters.Add(param2);
+    //Executer
+    InsertCommand.ExecuteNonQuery();
+    //Fermer
+    try 
+    { 
+        oCon.Close();
+
+
+
+    }
+    catch 
+    { 
+    
+        
+    
+    }
+
+
 }
